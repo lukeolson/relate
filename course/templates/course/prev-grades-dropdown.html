@@ -1,7 +1,7 @@
 {% load i18n %}
 
 {% if not prev_grades %}
-  <li><h6 class="dropdown-header">{% trans 'No submission/grade history' %}</h6><li>
+  <li><div class="dropdown-header">{% trans 'No submission/grade history' %}</div><li>
 {% else %}
   {% for grade in prev_grades %}
     <li>

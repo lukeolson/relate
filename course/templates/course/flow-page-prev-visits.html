@@ -1,7 +1,7 @@
 {% load i18n %}
 
 {% if not prev_answer_visits %}
-  <li><h6 class="dropdown-header">{% trans 'No submission history' %}</h6> </li>
+  <li><div class="dropdown-header">{% trans 'No submission history' %}</div> </li>
 {% else %}
   {% for visit in prev_answer_visits %}
     <li>

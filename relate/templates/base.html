@@ -23,6 +23,7 @@
   </head>
 
   <body class="mathjax_ignore">
+    <a href="#main-content" class="visually-hidden-focusable">{% trans "Skip to main content" %}</a>
     {% block fixed_navbar %}
       <nav class="navbar navbar-expand-lg secondary-color bg-secondary-subtle mb-4 border-bottom shadow-sm">
         <div class="container">
@@ -47,9 +48,9 @@
                 {% block navbar_dropdown_staff %}
                   {% if user.is_staff or currently_impersonating or perms.course.can_issue_exam_tickets or pperm.impersonate_role or pperm.set_fake_time or pperm.set_pretend_facility or request.relate_impersonate_original_user|may_set_fake_time or request.relate_impersonate_original_user|may_set_pretend_facility %}
                     <li class="nav-item relate-dropdown-menu">
-                      <a href="#" id="dropdownStaffMenu" data-bs-toggle="dropdown" aria-expanded="false">
+                      <button type="button" id="dropdownStaffMenu" data-bs-toggle="dropdown" aria-expanded="false">
                         {% trans "Staff" %}
-                      </a>
+                      </button>
                       <ul class="dropdown-menu" aria-labelledby="dropdownStaffMenu">
                         {% block navbar_dropdown_staff_menu_admin %}
                           {% if user.is_staff %}
@@ -65,7 +66,7 @@
                         {% block navbar_dropdown_staff_menu_exam %}
                           {% if perms.course.can_issue_exam_tickets %}
                             <li><hr class="dropdown-divider"></li>
-                            <li><h6 class="dropdown-header">{% trans "Exams" %}</h6></li>
+                            <li><div class="dropdown-header">{% trans "Exams" %}</div></li>
                             <li><a class="dropdown-item" href="{% url 'relate-issue_exam_ticket' %}">{% trans "Issue exam tickets" %}</a></li>
                             <li><a class="dropdown-item" href="{% url 'relate-check_in_for_exam' %}">{% trans "Exam check-in" %}</a></li>
                           {% endif %}
@@ -74,7 +75,7 @@
                         {% block navbar_dropdown_staff_menu_trouble_shoot %}
                           {% if currently_impersonating or pperm.impersonate_role or pperm.set_fake_time or request.relate_impersonate_original_user|may_set_fake_time  or request.relate_impersonate_original_user|may_set_pretend_facility %}
                             <li class="dropdown-divider"></li>
-                            <li><h6 class="dropdown-header">{% trans "Test/Troubleshoot" %}</h6></li>
+                            <li><div class="dropdown-header">{% trans "Test/Troubleshoot" %}</div></li>
                             {% if currently_impersonating %}
                               <li><a class="dropdown-item" onclick="stopImpersonate()">{% trans "Stop impersonating" %}</a></li>
                             {% else %}
@@ -126,7 +127,7 @@
 
     {% block root_container %}
       <div class="container">
-        <main>
+        <main id="main-content" tabindex="-1">
           {% block base_page_top %}{% include "base-page-top.html" %}{% endblock %}
 
           {% block nav_recommendations %}

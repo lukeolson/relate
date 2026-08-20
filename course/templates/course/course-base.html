@@ -27,9 +27,9 @@
 
   {% if not relate_exam_lockdown %}
     <li class="nav-item relate-dropdown-menu">
-      <a href="#" id="dropdownParticipantMenu" data-bs-toggle="dropdown" aria-expanded="false">
+      <button type="button" id="dropdownParticipantMenu" data-bs-toggle="dropdown" aria-expanded="false">
         {% trans "Participant" context "menu item" %}
-      </a>
+      </button>
       <ul class="dropdown-menu" aria-labelledby="dropdownParticipantMenu">
         {% if course.course_xmpp_id and pperm.send_instant_message %}
           <li><a class="dropdown-item" href="{% url "relate-send_instant_message" course.identifier %}">{% trans "Send instant message" %}</a></li>
@@ -53,9 +53,9 @@
 
   {% if pperm.view_gradebook %}
     <li class="nav-item relate-dropdown-menu">
-      <a href="#" id="dropdownGradingMenu" data-bs-toggle="dropdown" aria-expanded="false">
+      <button type="button" id="dropdownGradingMenu" data-bs-toggle="dropdown" aria-expanded="false">
         {% trans "Grading" context "menu item" %}
-      </a>
+      </button>
       <ul class="dropdown-menu" aria-labelledby="dropdownGradingMenu">
         {% if pperm.view_analytics %}
           <li><a class="dropdown-item" href="{% url "relate-flow_list" course.identifier %}">{% trans "Analytics Overview" %}</a></li>
@@ -63,7 +63,7 @@
 
         {% if pperm.view_gradebook %}
           <li class="dropdown-divider"></li>
-          <li><h6 class="dropdown-header">{% trans "Grade Book" %}</h6></li>
+          <li><div class="dropdown-header">{% trans "Grade Book" %}</div></li>
           <li><a class="dropdown-item" href="{% url "relate-view_participant_list" course.identifier %}">{% trans "List of Participants" %}</a></li>
           <li><a class="dropdown-item" href="{% url "relate-view_grading_opportunity_list" course.identifier %}">{% trans "List of Grading Opportunities" %}</a></li>
           <li><a class="dropdown-item" href="{% url "relate-view_gradebook" course.identifier %}">{% trans "Grade book" %}</a></li>
@@ -81,7 +81,7 @@
 
         {% if pperm.grant_exception %}
           <li class="dropdown-divider"></li>
-          <li><h6 class="dropdown-header">{% trans "Exceptions" %}</h6></li>
+          <li><div class="dropdown-header">{% trans "Exceptions" %}</div></li>
           <li><a class="dropdown-item" href="{% url "relate-grant_exception" course.identifier %}">{% trans "Grant exception" %}</a></li>
           {% if user.is_staff %}
             <li><a class="dropdown-item" href="{% url "admin:course_flowruleexception_changelist" %}?participation__course__id__exact={{ course.id }}" target="_blank">{% trans "Show exceptions" %}</a></li>
@@ -90,7 +90,7 @@
 
         {% if user.is_staff or pperm.batch_issue_exam_ticket %}
           <li class="dropdown-divider"></li>
-          <li><h6 class="dropdown-header">{% trans "Exams" %}</h6></li>
+          <li><div class="dropdown-header">{% trans "Exams" %}</div></li>
           {% if user.is_staff %}
             <li><a class="dropdown-item" href="{% url "admin:course_exam_changelist" %}?course__id__exact={{ course.id }}" target="_blank">{% trans "Edit exams" %}</a></li>
           {% endif %}
@@ -104,9 +104,9 @@
 
   {% if pperm.preview_content or pperm.use_markup_sandbox or pperm.use_page_sandbox %}
     <li class="nav-item relate-dropdown-menu">
-      <a href="#" id="dropdownContentMenu" data-bs-toggle="dropdown" aria-expanded="false">
+      <button type="button" id="dropdownContentMenu" data-bs-toggle="dropdown" aria-expanded="false">
         {% trans "Content" context "menu item" %}
-      </a>
+      </button>
       <ul class="dropdown-menu" aria-labelledby="dropdownContentMenu">
         {% if pperm.preview_content or pperm.update_content %}
           <li><a class="dropdown-item" href="{% url "relate-update_course" course.identifier %}">{% trans "Retrieve/preview new course revisions" %}</a></li>
@@ -117,7 +117,7 @@
         {% endif %}
 
         <li class="dropdown-divider"></li>
-        <li><h6 class="dropdown-header">{% trans "Content creation" %}</h6></li>
+        <li><div class="dropdown-header">{% trans "Content creation" %}</div></li>
         {% if pperm.use_page_sandbox %}
           <li><a class="dropdown-item" href="{% url "relate-view_page_sandbox" course.identifier %}">{% trans "Page sandbox" %}</a></li>
         {% endif %}
@@ -132,7 +132,7 @@
 
         {% if pperm.edit_events %}
           <li class="dropdown-divider"></li>
-          <li><h6 class="dropdown-header">{% trans "Calendar" %}</h6></li>
+          <li><div class="dropdown-header">{% trans "Calendar" %}</div></li>
           {% if user.is_staff %}
             <li><a class="dropdown-item" href="{% url "admin:course_event_changelist" %}?course__id__exact={{ course.id }}" target="_blank">{% trans "Edit events" %}</a></li>
           {% endif %}
@@ -147,11 +147,11 @@
   {% if pperm.query_participation or pperm.manage_instant_flow_requests or pperm.preapprove_participation %}
     {% if not pperm.view_participant_masked_profile %}
       <li class="nav-item relate-dropdown-menu">
-        <a href="#" id="dropdownInstructorMenu" data-bs-toggle="dropdown" aria-expanded="false">
+        <button type="button" id="dropdownInstructorMenu" data-bs-toggle="dropdown" aria-expanded="false">
           {% trans "Instructor" context "menu item" %}
-        </a>
+        </button>
         <ul class="dropdown-menu" aria-labelledby="dropdownInstructorMenu">
-          <li><h6 class="dropdown-header">{% trans "Participation" %}</h6></li>
+          <li><div class="dropdown-header">{% trans "Participation" %}</div></li>
           {% if pperm.preapprove_participation %}
             <li><a class="dropdown-item" href="{% url "relate-create_preapprovals" course.identifier %}">{% trans "Preapprove enrollments" context "menu item" %}</a></li>
           {% endif %}
@@ -161,7 +161,7 @@
 
           {% if pperm.manage_instant_flow_requests %}
             <li class="dropdown-divider"></li>
-            <li><h6 class="dropdown-header">{% trans "Instant flow requests" %}</h6></li>
+            <li><div class="dropdown-header">{% trans "Instant flow requests" %}</div></li>
             <li><a class="dropdown-item" href="{% url "relate-manage_instant_flow_requests" course.identifier %}">{% trans "Manage instant flow requests" %}</a></li>
           {% endif %}
         </ul>

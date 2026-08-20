@@ -3,9 +3,9 @@
 
 {% block page_navbar %}
   <li class="nav-item relate-dropdown-menu">
-    <a href="#" id="dropdownJumpToMenu" data-bs-toggle="dropdown" aria-expanded="false">
+    <button type="button" id="dropdownJumpToMenu" data-bs-toggle="dropdown" aria-expanded="false">
       {% trans "Jump to" %}
-    </a>
+    </button>
     <ul class="dropdown-menu" aria-labelledby="dropdownJumpToMenu">
       {% for chunk, html in chunks_with_html %}
         {% if chunk.get_title %}

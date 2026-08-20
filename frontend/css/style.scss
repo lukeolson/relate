@@ -326,10 +326,16 @@ div.rendered_html div.highlight > pre {
 .relate-dropdown-menu {
   @extend .mx-2;
   @extend .dropdown;
-  > a {
+  > a, > button {
     @extend .link-secondary;
     @extend .text-decoration-none;
     @extend .dropdown-toggle;
+  }
+  /* toggles are <button> for accessibility; strip the default button chrome */
+  > button {
+    background: none;
+    border: 0;
+    padding: 0;
   }
   > ul {
     /* @extend .dropdown-menu; */ /* spelled out in HTML, needed for popper? */
